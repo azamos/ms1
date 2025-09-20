@@ -4,7 +4,7 @@ object Util {
 
 	// max
 
-  def max[A](list: List[A], comp: (a1:A, a2:A)=>Int): A = {
+  def max[A](list: List[A], comp: (A, A ) => Int): A = {
     @tailrec
     def help(leftover: List[A], curr: A): A = leftover match {
       case Nil=> curr
@@ -69,7 +69,7 @@ object Util {
     val eX = xs.sum/xs.length
     val eY = ys.sum/ys.length
     val len = xs.length
-    xs.zip(ys).map((x,y)=>(x-eX)*(y-eY)).sum / (if (len>1) len-1 else 1)
+    xs.zip(ys).map { case (x, y) => (x - eX) * (y - eY) }.sum / (if (len > 1) len - 1 else 1)
   }
 
   def sampleVariance(xs: Array[Double]): Double = {
@@ -77,5 +77,7 @@ object Util {
     xs.map(x => (x - mean) * (x - mean)).sum / (xs.length - 1)
   }
 	// pearson
-  def pearson(xs: Array[Double],ys:Array[Double]): Double = cov(xs,ys)/(math.sqrt(sampleVariance(xs))*math.sqrt(sampleVariance(ys)))
+  def pearson(xs: Array[Double],ys: Array[Double]): Double = {
+    cov(xs,ys)/(math.sqrt(sampleVariance(xs))*math.sqrt(sampleVariance(ys)))
+  }
 }
